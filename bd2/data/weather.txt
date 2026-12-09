@@ -1,0 +1,5 @@
+2026-12-01 -18.50 14.00 Khuiten_odor
+2026-12-02 -28.00 22.50 Tas_khuiten_salkhitai
+2026-12-03 -12.00 8.00 Naran_tussan
+2026-12-04 -5.50 10.00 Kharitsuu_dulaakhan
+2026-12-05 -31.20 26.00 Khamgiin_khuiten
