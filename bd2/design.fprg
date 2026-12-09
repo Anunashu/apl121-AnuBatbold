@@ -1,0 +1,113 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="3.0">
+    <attributes>
+        <attribute name="name" value="WeatherLogDesign"/>
+        <attribute name="authors" value="APL121 Student"/>
+        <attribute name="about" value="APL121 Assignment 2 - Topic 13: Daily Weather Log Menu and Coldest Sort"/>
+        <attribute name="saved" value="2026-12-09 07:30:00 PM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="dates" type="String" array="True" size="50"/>
+            <declare name="temps" type="Real" array="True" size="50"/>
+            <declare name="count" type="Integer"/>
+            <declare name="choice" type="Integer"/>
+            <assign variable="count" value="0"/>
+            <assign variable="choice" value="-1"/>
+            <while expression="choice != 0">
+                <output expression="&quot;1: Add | 2: View | 3: Search | 4: Sort Coldest | 0: Exit&quot;" newline="True"/>
+                <input variable="choice"/>
+                <if expression="choice == 1">
+                    <then>
+                        <if expression="count &lt; 50">
+                            <then>
+                                <output expression="&quot;Enter date (YYYY-MM-DD):&quot;" newline="True"/>
+                                <input variable="dates[count]"/>
+                                <output expression="&quot;Enter temp C (-50..20):&quot;" newline="True"/>
+                                <input variable="temps[count]"/>
+                                <assign variable="count" value="count + 1"/>
+                            </then>
+                            <else>
+                                <output expression="&quot;Full&quot;" newline="True"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else>
+                        <if expression="choice == 2">
+                            <then>
+                                <declare name="i" type="Integer"/>
+                                <for variable="i" start="0" end="count - 1" direction="inc" step="1">
+                                    <output expression="dates[i] &amp; &quot; : &quot; &amp; temps[i] &amp; &quot; C&quot;" newline="True"/>
+                                </for>
+                            </then>
+                            <else>
+                                <if expression="choice == 3">
+                                    <then>
+                                        <declare name="target" type="String"/>
+                                        <declare name="found" type="Boolean"/>
+                                        <declare name="k" type="Integer"/>
+                                        <assign variable="found" value="False"/>
+                                        <output expression="&quot;Search date:&quot;" newline="True"/>
+                                        <input variable="target"/>
+                                        <for variable="k" start="0" end="count - 1" direction="inc" step="1">
+                                            <if expression="dates[k] == target">
+                                                <then>
+                                                    <output expression="&quot;Found: &quot; &amp; dates[k] &amp; &quot; &quot; &amp; temps[k] &amp; &quot; C&quot;" newline="True"/>
+                                                    <assign variable="found" value="True"/>
+                                                </then>
+                                                <else/>
+                                            </if>
+                                        </for>
+                                        <if expression="!found">
+                                            <then>
+                                                <output expression="&quot;Not found&quot;" newline="True"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </then>
+                                    <else>
+                                        <if expression="choice == 4">
+                                            <then>
+                                                <call expression="SortColdest(dates, temps, count)"/>
+                                            </then>
+                                            <else/>
+                                        </if>
+                                    </else>
+                                </if>
+                            </else>
+                        </if>
+                    </else>
+                </if>
+            </while>
+        </body>
+    </function>
+    <function name="SortColdest" type="None" variable="">
+        <parameters>
+            <parameter name="dates" type="String" array="True"/>
+            <parameter name="temps" type="Real" array="True"/>
+            <parameter name="count" type="Integer"/>
+        </parameters>
+        <body>
+            <declare name="i" type="Integer"/>
+            <declare name="j" type="Integer"/>
+            <declare name="tmpTemp" type="Real"/>
+            <declare name="tmpDate" type="String"/>
+            <for variable="i" start="0" end="count - 2" direction="inc" step="1">
+                <for variable="j" start="0" end="count - i - 2" direction="inc" step="1">
+                    <if expression="temps[j] &gt; temps[j + 1]">
+                        <then>
+                            <assign variable="tmpTemp" value="temps[j]"/>
+                            <assign variable="temps[j]" value="temps[j + 1]"/>
+                            <assign variable="temps[j + 1]" value="tmpTemp"/>
+                            <assign variable="tmpDate" value="dates[j]"/>
+                            <assign variable="dates[j]" value="dates[j + 1]"/>
+                            <assign variable="dates[j + 1]" value="tmpDate"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+        </body>
+    </function>
+</flowgorithm>
